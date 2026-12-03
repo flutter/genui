@@ -12,6 +12,15 @@
   `definitions`, `dependencies`, array `items` and `additionalItems`, is no
   longer found. JSON Schema 2020-12 Core §9.4.2 leaves those targets undefined.
   JSON Pointer references such as `#/definitions/a` still resolve.
+- **Fix**: `pattern` and `patternProperties` now compile their regular
+  expressions with Unicode semantics, as JSON Schema 2020-12 recommends, so
+  `\p{...}` property escapes match. Before, a pattern such as
+  `^[\p{XID_Start}_][\p{XID_Continue}]*$` rejected valid strings like
+  `trace_id` and `café`.
+- **Behavior change**: Under Unicode semantics, `.` and character classes
+  match a whole code point outside the Basic Multilingual Plane, and
+  `\u{...}` is a code point escape. A pattern that Unicode semantics reject,
+  such as one with `\-` outside a character class, keeps its old reading.
 
 ## 0.1.7
 
