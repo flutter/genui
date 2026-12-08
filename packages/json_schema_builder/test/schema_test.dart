@@ -613,5 +613,51 @@ void main() {
       // No match on enum or `$ref` to `$anchor`.
       expect(await errorTypes(schema, 1), [ValidationErrorType.anyOfNotMet]);
     });
+
+    // In the case above, the real identifier comes before
+    // `zzz_anchor_in_const`, so the lookup finds it first and never reaches
+    // the `$anchor` inside `const`. Here the instance data comes first.
+    for (final keyword in ['const', 'default']) {
+      test('\$anchor inside $keyword is not a real identifier', () async {
+        final schema = Schema.fromMap({
+          r'$defs': {
+            'anchor_in_data': {
+              keyword: {r'$anchor': 'my_anchor', 'type': 'null'},
+            },
+            'real_identifier_in_schema': {
+              r'$anchor': 'my_anchor',
+              'type': 'string',
+            },
+          },
+          r'$ref': '#my_anchor',
+        });
+
+        expect(await errorTypes(schema, 'a string'), isEmpty);
+        expect(await errorTypes(schema, null), [
+          ValidationErrorType.typeMismatch,
+        ]);
+      });
+    }
+
+    // `definitions` is not a 2020-12 keyword, so an `$anchor` under it is not
+    // an identifier. A JSON Pointer still reaches the schema there.
+    test('\$anchor under definitions resolves only by JSON Pointer', () async {
+      Schema schemaWith(String reference) => Schema.fromMap({
+        'definitions': {
+          'legacy': {r'$anchor': 'legacy', 'type': 'string'},
+        },
+        r'$ref': reference,
+      });
+
+      expect(await errorTypes(schemaWith('#legacy'), 'a string'), [
+        ValidationErrorType.refResolutionError,
+      ]);
+
+      final Schema byPointer = schemaWith('#/definitions/legacy');
+      expect(await errorTypes(byPointer, 'a string'), isEmpty);
+      expect(await errorTypes(byPointer, 1), [
+        ValidationErrorType.typeMismatch,
+      ]);
+    });
   });
 }

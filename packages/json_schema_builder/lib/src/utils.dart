@@ -51,12 +51,8 @@ Iterable<Schema> subschemasOf(Schema schema) sync* {
     '\$defs',
   ];
   for (final keyword in mapOfSchemasKeywords) {
-    if (schema.value[keyword] case final Map<String, Object?> map?) {
-      for (final Object? value in map.values) {
-        if (value is Map<String, Object?>) {
-          yield Schema.fromMap(value);
-        }
-      }
+    if (schema.value[keyword] case final Map<String, Object?> map) {
+      yield* map.values.whereType<Map<String, Object?>>().map(Schema.fromMap);
     }
   }
 
@@ -84,11 +80,7 @@ Iterable<Schema> subschemasOf(Schema schema) sync* {
   const listOfSchemasKeywords = ['allOf', 'anyOf', 'oneOf', 'prefixItems'];
   for (final keyword in listOfSchemasKeywords) {
     if (schema.value[keyword] case final List<Object?> list) {
-      for (final item in list) {
-        if (item is Map<String, Object?>) {
-          yield Schema.fromMap(item);
-        }
-      }
+      yield* list.whereType<Map<String, Object?>>().map(Schema.fromMap);
     }
   }
 }
