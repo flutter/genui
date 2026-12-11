@@ -2,6 +2,8 @@
 
 ## 0.1.8
 
+- **Internal**: Add explicit types to pattern variables that the
+  `specify_nonobvious_local_variable_types` lint flags on Flutter beta.
 - **Fix**: `pattern` and `patternProperties` now compile their regular
   expressions with Unicode semantics, as JSON Schema 2020-12 recommends, so
   `\p{...}` property escapes match. Before, a pattern such as
