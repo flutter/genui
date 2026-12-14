@@ -12,6 +12,8 @@
   `definitions`, `dependencies`, array `items` and `additionalItems`, is no
   longer found. JSON Schema 2020-12 Core §9.4.2 leaves those targets undefined.
   JSON Pointer references such as `#/definitions/a` still resolve.
+- **Internal**: Add explicit types to pattern variables that the
+  `specify_nonobvious_local_variable_types` lint flags on Flutter beta.
 - **Fix**: `pattern` and `patternProperties` now compile their regular
   expressions with Unicode semantics, as JSON Schema 2020-12 recommends, so
   `\p{...}` property escapes match. Before, a pattern such as
