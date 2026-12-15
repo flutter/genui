@@ -14,7 +14,6 @@ on:
     paths:
       - ".github/workflows/flutter_packages.yaml"
       - "packages/**"
-      - "examples/**"
       - "tool/**"
   pull_request:
     branches:
@@ -22,7 +21,6 @@ on:
     paths:
       - ".github/workflows/flutter_packages.yaml"
       - "packages/**"
-      - "examples/**"
       - "tool/**"
   schedule:
     # Tests may fail due to new dependency releases.
@@ -51,9 +49,9 @@ jobs:
       - name: Generate testing matrix
         id: generate_matrix
         run: |
-          # Find all directories containing pubspec.yaml in packages, tools, and examples.
+          # Find all directories containing pubspec.yaml in packages and tools.
           # tool/e2e is excluded, because it requires GEMINI_API_KEY and is exercised in other workflow
-          ALL_DIRS=$(find packages examples tool -name pubspec.yaml -not -path "*/.dart_tool/*" -not -path "tool/e2e/*" -exec dirname {} \;)
+          ALL_DIRS=$(find packages tool -name pubspec.yaml -not -path "*/.dart_tool/*" -not -path "tool/e2e/*" -exec dirname {} \;)
 
           # Get the list of changed files. The method depends on the event type.
           if [[ "$EVENT_NAME" == "pull_request" ]]; then

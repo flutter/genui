@@ -27,15 +27,7 @@ packages:
     threshold: 75.0
   packages/json_schema_builder:
     threshold: 75.0
-  dev_tools/catalog_gallery:
-    threshold: 50.0
-  dev_tools/composer:
-    threshold: 20.0
   tool/test_and_fix:
     threshold: 90.0
   tool/release:
     threshold: 75.0
-  examples/simple_chat:
-    enabled: false
-  examples/verdure/client:
-    enabled: false

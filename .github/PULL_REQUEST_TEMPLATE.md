@@ -22,4 +22,4 @@ If you need help, consider asking for advice on the #hackers-devrel channel on [
 [Discord]: https://github.com/flutter/flutter/blob/master/docs/contributing/Chat.md
 [Contributors Guide]: https://github.com/flutter/samples/blob/main/CONTRIBUTING.md
 [changelog]: ../CHANGELOG.md
-[e2e]: ../examples/e2e/README.md
+[e2e tests]: ../tool/e2e/README.md
