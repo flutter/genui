@@ -50,8 +50,7 @@ jobs:
         id: generate_matrix
         run: |
           # Find all directories containing pubspec.yaml in packages and tools.
-          # tool/e2e is excluded, because it requires GEMINI_API_KEY and is exercised in other workflow
-          ALL_DIRS=$(find packages tool -name pubspec.yaml -not -path "*/.dart_tool/*" -not -path "tool/e2e/*" -exec dirname {} \;)
+          ALL_DIRS=$(find packages tool -name pubspec.yaml -not -path "*/.dart_tool/*" -exec dirname {} \;)
 
           # Get the list of changed files. The method depends on the event type.
           if [[ "$EVENT_NAME" == "pull_request" ]]; then

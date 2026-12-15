@@ -8,7 +8,6 @@ packages/genai_primitives: 100.00
 packages/genui: 81.17
 packages/genui_a2a: 91.37
 packages/json_schema_builder: 81.93
-tool/e2e: 100.00
 tool/fix_copyright: 89.83
 tool/release: 78.01
 tool/test_and_fix: 94.37
