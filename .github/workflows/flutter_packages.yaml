@@ -14,7 +14,6 @@ on:
     paths:
       - ".github/workflows/flutter_packages.yaml"
       - "packages/**"
-      - "examples/**"
       - "tool/**"
   pull_request:
     branches:
@@ -22,7 +21,6 @@ on:
     paths:
       - ".github/workflows/flutter_packages.yaml"
       - "packages/**"
-      - "examples/**"
       - "tool/**"
   schedule:
     # Tests may fail due to new dependency releases.
@@ -51,9 +49,8 @@ jobs:
       - name: Generate testing matrix
         id: generate_matrix
         run: |
-          # Find all directories containing pubspec.yaml in packages, tools, and examples.
-          # tool/e2e is excluded, because it requires GEMINI_API_KEY and is exercised in other workflow
-          ALL_DIRS=$(find packages examples tool -name pubspec.yaml -not -path "*/.dart_tool/*" -not -path "tool/e2e/*" -exec dirname {} \;)
+          # Find all directories containing pubspec.yaml in packages and tools.
+          ALL_DIRS=$(find packages tool -name pubspec.yaml -not -path "*/.dart_tool/*" -exec dirname {} \;)
 
           # Get the list of changed files. The method depends on the event type.
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
@@ -158,11 +155,6 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
-        with:
-          distribution: "zulu"
-          java-version: "17"
-          cache: "gradle"
       # Before bumping, verify the new version is on the flutter org's
       # enterprise actions allowlist, or CI will fail with startup_failure.
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2

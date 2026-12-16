@@ -413,10 +413,6 @@ This reactive data flow simplifies state management and creates a powerful, high
 
 ### Next steps
 
-Check out the [examples](../../examples) included in this repo! The
-[simple_chat](../../examples/simple_chat) shows how to define your own widget
-`Catalog` that the agent can use to generate domain-specific UI.
-
 If something is unclear or missing, please
 [create an issue](https://github.com/a2ui-project/a2ui/issues/new/choose).
 

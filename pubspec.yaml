@@ -11,17 +11,10 @@ environment:
   flutter: ">=3.35.7 <4.0.0"
 
 workspace:
-  - dev_tools/catalog_gallery
-  - dev_tools/composer
-
-  - examples/simple_chat
-  - examples/verdure/client
-
   - packages/genui
   - packages/genui_a2a
   - packages/json_schema_builder
 
-  - tool/e2e
   - tool/fix_copyright
   - tool/test_and_fix
 

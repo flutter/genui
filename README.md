@@ -106,14 +106,10 @@ See the package table below for more details on each.
 
 ### Dependencies
 
-This diagram shows how packages depend on each other and how examples use them.
+This diagram shows how packages depend on each other.
 
 ```mermaid
 graph TD
-  dev_tools/catalog_gallery --> genui
-  examples/simple_chat --> genui
-  dev_tools/composer --> genui
-  examples/verdure --> genui_a2a
   genui_a2a --> genui
   genui --> genai_primitives
   genai_primitives --> json_schema_builder

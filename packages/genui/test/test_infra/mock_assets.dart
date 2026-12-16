@@ -14,14 +14,12 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// This is necessary because PromptBuilder loads schemas from assets,
 /// and Flutter tests do not load package assets automatically.
-/// It automatically handles running from the package root or example directory.
+/// It automatically handles running from the package root or the repo root.
 void setUpMockPackageAssets() {
   final String cwd = Directory.current.path;
   String packageRoot;
   if (cwd.endsWith('packages/genui')) {
     packageRoot = cwd;
-  } else if (cwd.contains('examples/')) {
-    packageRoot = '${cwd.substring(0, cwd.indexOf('examples/'))}packages/genui';
   } else {
     packageRoot = '$cwd/packages/genui';
   }
