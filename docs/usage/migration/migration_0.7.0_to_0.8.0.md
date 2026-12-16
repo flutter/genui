@@ -181,8 +181,6 @@ connector.stream.listen((A2uiMessage message) {
 
 ## 8. Example: Simple Chat Integration
 
-See `examples/simple_chat/lib/chat_session.dart` for a complete reference implementation of the new pattern. This example uses `dartantic_ai` as the LLM provider.
-
 ### Quick Snippet
 
 ```dart
